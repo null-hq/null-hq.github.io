@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="NULL Enterprise manages queue discipline, triage, and visibility for your service desk. Requests are tracked against SLA, bottlenecks are surfaced early, and performance is reported clearly." />
+<link rel="icon" href="data:," />
+<title>Service Desk Performance | NULL Enterprise</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Service Desk Performance",
+  "url": "https://null-hq.github.io/service-desk-performance.html",
+  "serviceType": "Managed ITSM Service",
+  "description": "Queue discipline, triage, and visibility managed for your service desk: requests tracked against SLA, bottlenecks surfaced early, and performance reported clearly.",
+  "provider": {
+    "@type": "Organization",
+    "name": "NULL Enterprise",
+    "url": "https://null-hq.github.io/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Flint",
+      "addressRegion": "MI",
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": "Worldwide",
+  "offers": {
+    "@type": "Offer",
+    "price": "750",
+    "priceCurrency": "USD",
+    "description": "Service Desk Performance, per month"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700;6..96,800;6..96,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --bg-2:#101012;
+    --panel:#131315;
+    --ink:#f2eee6;
+    --ink-dim:#c9c2b9;
+    --muted:#8d8981;
+    --line:rgba(242,238,230,.28);
+    --line-soft:rgba(242,238,230,.14);
+    --accent:#a78bda;
+    --accent-solid:#9a78c7;
+    --accent-ink:#17121f;
+    --serif:"Bodoni Moda","Didot","Playfair Display",Georgia,serif;
+    --sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer;min-height:36px}
+  ::selection{background:var(--accent-solid);color:#fff}
+
+  /* ============ LAYOUT ============ */
+  .shell{display:grid;grid-template-columns:196px 1fr;min-height:100vh}
+
+  /* ============ SIDEBAR ============ */
+  .sidebar{
+    position:sticky;top:0;height:100vh;z-index:40;
+    display:flex;flex-direction:column;
+    padding:34px 26px 28px 34px;
+    background:var(--bg);
+    border-right:1px solid var(--line-soft);
+  }
+  .wordmark{text-decoration:none;line-height:1;display:block}
+  .wordmark .null{
+    font-family:var(--serif);font-weight:800;font-size:37px;letter-spacing:.01em;
+    font-variation-settings:"opsz" 40;
+  }
+  .wordmark .null sup{font-size:11px;font-weight:600;vertical-align:super;letter-spacing:0}
+  .wordmark .ent{
+    display:block;margin-top:5px;font-size:10.5px;font-weight:500;letter-spacing:.42em;color:var(--ink);
+  }
+  .side-nav{margin-top:64px}
+  .side-nav ul{list-style:none;margin:0;padding:0 0 0 18px;border-left:1px solid var(--line);position:relative}
+  .side-nav li{margin:0}
+  .side-nav a{
+    display:flex;align-items:center;min-height:36px;padding:7px 0;
+    font-size:11.5px;font-weight:500;letter-spacing:.24em;text-decoration:none;color:var(--ink);
+    position:relative;transition:color .2s ease;
+  }
+  .side-nav a:hover{color:var(--accent)}
+  .side-nav a.active{color:var(--accent)}
+  .side-nav a.active::before{
+    content:"";position:absolute;left:-19px;top:50%;transform:translateY(-50%);
+    width:2px;height:22px;background:var(--accent);
+  }
+  .side-nav a.active::after{
+    content:"";position:absolute;left:-26px;top:50%;transform:translateY(-50%) rotate(45deg);
+    width:5px;height:5px;background:var(--accent);
+  }
+  .side-rule{border:0;border-top:1px solid var(--line);margin:34px 0 26px}
+  .side-tag{font-size:10px;line-height:2;letter-spacing:.26em;color:var(--ink);display:flex;gap:10px}
+  .side-tag .br{color:var(--accent);font-size:15px;line-height:1.4}
+  .side-tag .br.end{align-self:flex-end}
+  .dotgrid{margin-top:auto;padding-top:30px;display:grid;grid-template-columns:repeat(7,1fr);gap:11px 0;width:118px}
+  .dotgrid i{width:3px;height:3px;border-radius:50%;background:rgba(242,238,230,.4);display:block}
+  .menu-btn{display:none}
+
+  /* ============ MAIN ============ */
+  main{min-width:0}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;overflow:hidden;
+    background:#000  no-repeat right center / cover;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(5,5,6,.96) 0%,rgba(5,5,6,.88) 30%,rgba(5,5,6,.45) 55%,rgba(5,5,6,.12) 78%,rgba(5,5,6,.35) 100%),
+               linear-gradient(0deg,rgba(5,5,6,.72) 0%,rgba(5,5,6,0) 34%);
+  }
+  .hero-inner{position:relative;padding:30px 44px 52px 46px}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+  .crumb{font-size:12px;font-weight:500;letter-spacing:.34em;padding-top:8px}
+  .crumb::after{content:"";display:block;height:1px;margin-top:16px;width:min(430px,42vw);
+    background:linear-gradient(90deg,var(--line) 55%,var(--accent) 55%,var(--accent) 82%,var(--line) 82%)}
+  .demo-btn{
+    position:relative;background:rgba(10,10,11,.55);color:var(--ink);border:0;
+    font-size:11px;font-weight:500;letter-spacing:.3em;padding:14px 20px 14px 24px;
+    display:inline-flex;align-items:center;gap:14px;min-height:44px;
+  }
+  .demo-btn .arr{color:var(--accent);font-size:15px;letter-spacing:0}
+  .demo-btn::before,.demo-btn::after,
+  .demo-btn .c::before,.demo-btn .c::after{
+    content:"";position:absolute;width:14px;height:14px;border:1px solid var(--ink-dim);
+  }
+  .demo-btn::before{left:0;bottom:0;border-right:0;border-top:0}
+  .demo-btn::after{right:0;top:0;border-left:0;border-bottom:0}
+  .demo-btn .c::before{left:0;top:0;border-right:0;border-bottom:0}
+  .demo-btn .c::after{right:0;bottom:0;border-left:0;border-top:0}
+  .demo-btn:hover{color:var(--accent)}
+
+  .hero-copy{max-width:660px;padding:34px 0 8px}
+  h1{
+    font-family:var(--serif);font-weight:700;font-variation-settings:"opsz" 60;
+    font-size:clamp(44px,4.6vw,68px);line-height:1.04;letter-spacing:.005em;margin:0;
+  }
+  .hero-sub{
+    font-family:var(--serif);font-weight:500;font-size:clamp(16px,1.35vw,19.5px);
+    line-height:1.5;color:var(--ink);max-width:470px;margin:22px 0 0;
+  }
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:16px;text-decoration:none;
+    font-size:11px;font-weight:600;letter-spacing:.26em;padding:15px 24px;min-height:48px;
+    border:1px solid transparent;transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .btn .arr{font-size:14px;letter-spacing:0}
+  .btn-solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn-solid:hover{background:#b79de4}
+  .btn-ghost{background:rgba(10,10,11,.4);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink);color:#fff}
+
+  /* threat posture card */
+  .posture{
+    position:absolute;right:44px;top:118px;width:228px;padding:20px 22px 18px;
+    background:rgba(8,8,9,.42);
+  }
+  .posture .corners i{position:absolute;width:16px;height:16px;border:1px solid var(--ink-dim)}
+  .posture .corners i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+  .posture .corners i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+  .posture .corners i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+  .posture .corners i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+  .posture h2{margin:0;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.34em}
+  .bars{display:flex;align-items:flex-end;gap:5px;height:34px;margin:16px 0 14px}
+  .bars i{display:block;width:7px;background:rgba(242,238,230,.55)}
+  .bars i:last-child{background:transparent;border:1px solid rgba(242,238,230,.8);width:6px}
+  .posture .risk{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.22em;font-weight:500}
+  .posture .risk b{width:11px;height:11px;background:var(--accent);display:block}
+
+  .plus{position:absolute;color:var(--accent);font-weight:300;line-height:1;pointer-events:none;user-select:none}
+  .plus svg{display:block}
+  .plus-1{right:38%;bottom:150px}
+  .plus-2{right:104px;bottom:108px}
+  .plus-3{right:190px;bottom:34px}
+
+  /* ============ PLATFORM STRIP ============ */
+  .platform{
+    border-top:1px solid var(--line);
+    display:grid;grid-template-columns:300px minmax(250px,380px) 1fr;gap:38px;
+    padding:38px 44px 46px 46px;background:var(--bg);
+  }
+  .layers{position:relative;padding:14px 10px}
+  .layers .frame i{position:absolute;width:18px;height:18px;border:1px solid var(--line)}
+  .layers .frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+  .layers .frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+  .layers .frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+  .layers .frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+  .layers svg{width:100%;height:auto;display:block}
+  .plat-head .kicker{font-size:11px;font-weight:500;letter-spacing:.32em}
+  .plat-head .kicker::after{content:"";display:block;height:1px;margin-top:14px;width:100%;
+    background:linear-gradient(90deg,var(--line) 52%,var(--accent) 52%,var(--accent) 84%,transparent 84%)}
+  .plat-head h2{
+    font-family:var(--serif);font-weight:700;font-variation-settings:"opsz" 48;
+    font-size:clamp(30px,2.7vw,42px);line-height:1.16;margin:22px 0 0;max-width:340px;
+  }
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+  .card{
+    position:relative;border:1px solid var(--line);background:var(--panel);
+    padding:20px 44px 18px 20px;text-decoration:none;display:block;min-height:104px;
+    transition:border-color .2s ease,background .2s ease;
+  }
+  .card:hover{border-color:var(--accent);background:#17141d}
+  .card .row{display:flex;gap:16px;align-items:flex-start}
+  .card .ic{flex:0 0 34px;color:var(--ink);margin-top:2px}
+  .card h3{font-family:var(--serif);font-weight:700;font-size:17.5px;margin:0;line-height:1.25}
+  .card p{margin:7px 0 0;font-size:12px;line-height:1.55;color:var(--ink-dim)}
+  .card .go{position:absolute;right:14px;bottom:10px;color:var(--accent);font-size:16px}
+
+  /* ============ LOWER SECTIONS ============ */
+  .section{border-top:1px solid var(--line-soft);padding:56px 44px 60px 46px;max-width:none}
+  .section .kicker{font-size:11px;font-weight:500;letter-spacing:.32em;color:var(--accent)}
+  .section h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,2.6vw,40px);line-height:1.15;margin:16px 0 0;max-width:560px}
+  .section p.lede{font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--ink-dim);max-width:620px;margin:16px 0 0}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+  .mini{border:1px solid var(--line-soft);background:var(--bg-2);padding:22px}
+  .mini h3{font-family:var(--serif);font-size:18px;margin:0 0 8px;font-weight:700}
+  .mini p{margin:0;font-size:13px;line-height:1.6;color:var(--ink-dim)}
+  .mini .tag{display:inline-block;margin-top:14px;font-size:10px;letter-spacing:.26em;color:var(--accent)}
+
+  footer{
+    border-top:1px solid var(--line-soft);padding:28px 44px 34px 46px;
+    display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;justify-content:space-between;
+    font-size:10.5px;letter-spacing:.24em;color:var(--muted);
+  }
+  footer nav{display:flex;gap:26px;flex-wrap:wrap}
+  footer a{text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+  footer a:hover{color:var(--accent)}
+
+  /* ============ MODAL ============ */
+  dialog{
+    background:var(--panel);color:var(--ink);border:1px solid var(--line);
+    padding:0;width:min(480px,92vw);
+  }
+  dialog::backdrop{background:rgba(0,0,0,.72)}
+  .modal{padding:30px 30px 26px}
+  .modal h2{font-family:var(--serif);font-size:26px;margin:0 0 6px;font-weight:700}
+  .modal p{font-size:13px;line-height:1.6;color:var(--ink-dim);margin:0 0 20px}
+  .modal label{display:block;font-size:10.5px;letter-spacing:.22em;margin:0 0 16px;color:var(--ink)}
+  .modal input,.modal select,.modal textarea{
+    display:block;width:100%;margin-top:7px;background:var(--bg);color:var(--ink);
+    border:1px solid var(--line-soft);padding:11px 12px;font:400 14px var(--sans);letter-spacing:0;min-height:44px;
+  }
+  .modal .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .modal .note{font-size:12px;color:var(--accent);margin:14px 0 0;min-height:18px}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1180px){
+    .platform{grid-template-columns:260px 1fr}
+    .cards{grid-column:1 / -1}
+    .posture{display:none}
+    .plus{display:none}
+  }
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr}
+    .sidebar{
+      position:sticky;height:auto;flex-direction:row;align-items:center;justify-content:space-between;
+      padding:16px 20px;border-right:0;border-bottom:1px solid var(--line-soft);
+    }
+    .wordmark .null{font-size:28px}
+    .wordmark .ent{font-size:9px}
+    .menu-btn{
+      display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--line);
+      color:var(--ink);font-size:11px;letter-spacing:.24em;padding:10px 16px;min-height:44px;
+    }
+    .side-nav{
+      display:none;position:absolute;top:100%;left:0;right:0;margin:0;
+      background:var(--bg);border-bottom:1px solid var(--line);padding:10px 22px 18px;
+    }
+    .sidebar.open .side-nav{display:block}
+    .side-nav ul{border-left:0;padding-left:2px}
+    .side-nav a.active::before,.side-nav a.active::after{display:none}
+    .side-rule,.side-tag,.dotgrid{display:none}
+    .hero-inner{padding:22px 20px 0}
+    .hero{background-position:64% center}
+    .hero::before{background:linear-gradient(180deg,rgba(5,5,6,.93) 0%,rgba(5,5,6,.86) 46%,rgba(5,5,6,.78) 100%)}
+    .hero-top{flex-direction:column;gap:20px}
+    .demo-btn{align-self:flex-start;max-width:100%}
+    .hero-copy{padding-top:26px}
+    h1{font-size:42px}
+    .hero-ctas .btn{flex:1 1 100%;justify-content:center}
+    .hero-inner{padding-bottom:40px}
+    .platform{grid-template-columns:1fr;padding:32px 20px 38px;gap:26px}
+    .cards{grid-template-columns:1fr}
+    .section{padding:42px 20px 46px}
+    .cols{grid-template-columns:1fr}
+    footer{padding:24px 20px 30px}
+    .crumb::after{width:52vw}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+
+  /* ============ DRAFT PAGE HEAD ============ */
+  .page-head{padding:30px 44px 52px 46px;background:#000;border-bottom:1px solid var(--line-soft)}
+  .page-head h1{margin-top:34px}
+  .page-lede{font-family:var(--serif);font-weight:500;font-size:clamp(16px,1.35vw,19.5px);line-height:1.5;color:var(--ink);max-width:640px;margin:22px 0 0}
+  .faq-item{border-top:1px solid var(--line-soft);padding:24px 0}
+  .faq-item:first-of-type{border-top:0}
+  .faq-item h3{font-family:var(--serif);font-size:20px;font-weight:700;margin:0 0 8px;line-height:1.3}
+  .faq-item p{margin:0;font-size:14px;line-height:1.7;color:var(--ink-dim);max-width:680px}
+  @media (max-width:860px){ .page-head{padding:22px 20px 40px} }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="sidebar" id="sidebar">
+    <a class="wordmark" href="index.html" aria-label="NULL Enterprise: home">
+      <span class="null">NULL<sup>™</sup></span>
+      <span class="ent">ENTERPRISE</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sideNav">MENU <span aria-hidden="true">▾</span></button>
+    <nav class="side-nav" id="sideNav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="index.html#platform">PLATFORM</a></li>
+        <li><a href="index.html#solutions">SOLUTIONS</a></li>
+        <li><a href="index.html#industries">INDUSTRIES</a></li>
+        <li><a href="index.html#security">SECURITY</a></li>
+        <li><a href="index.html#resources" class="active">RESOURCES</a></li>
+        <li><a href="index.html#company">COMPANY</a></li>
+      </ul>
+      <hr class="side-rule" />
+      <div class="side-tag" aria-hidden="true">
+        <span class="br">[</span>
+        <span>IT OPERATIONS<br />SECURITY<br />COMPLIANCE<br />AT SCALE</span>
+        <span class="br end">]</span>
+      </div>
+    </nav>
+    <div class="dotgrid" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="hero-top">
+        <div class="crumb">NULL &nbsp;/&nbsp; SERVICES &nbsp;/&nbsp; SERVICE DESK</div>
+        <button class="demo-btn" type="button" data-open-demo><span class="c" aria-hidden="true"></span>REQUEST A DEMO <span class="arr" aria-hidden="true">↗</span></button>
+      </div>
+      <h1>Service Desk Performance.</h1>
+      <p class="page-lede">Queue discipline, triage, and visibility managed for your service desk. Requests are tracked against SLA, bottlenecks are surfaced early, and performance is reported clearly.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-solid" type="button" data-open-demo>REQUEST A DEMO <span class="arr" aria-hidden="true">↗</span></button>
+        <a class="btn btn-ghost" href="index.html#resources">ALL SERVICES</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">WHAT IT COVERS</div>
+      <h2>A service desk that stays on top of the queue.</h2>
+      <div class="cols">
+        <div class="mini"><h3>One queue</h3><p>Incidents, requests, and changes are triaged, assigned, and tracked against SLA from a single queue. Requests come in by email and through your ticketing system.</p><span class="tag">ITSM</span></div>
+        <div class="mini"><h3>Bottlenecks, surfaced early</h3><p>Bottlenecks in the queue are surfaced early, so nothing sits unnoticed.</p><span class="tag">VISIBILITY</span></div>
+        <div class="mini"><h3>Performance, reported clearly</h3><p>Service desk performance is reported clearly, against SLA, with a weekly summary of what is open, fixed, and stuck.</p><span class="tag">REPORTING</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">HOW IT WORKS</div>
+      <h2>Discipline across the whole queue.</h2>
+      <div class="cols">
+        <div class="mini"><h3>Step 1: Triage</h3><p>New tickets are triaged each business day. Each incident, request, and change is triaged and assigned.</p><span class="tag">STEP 1</span></div>
+        <div class="mini"><h3>Step 2: Track</h3><p>Every item is tracked against SLA from a single queue.</p><span class="tag">STEP 2</span></div>
+        <div class="mini"><h3>Step 3: Report</h3><p>Performance is reported clearly, with bottlenecks surfaced early and a weekly summary of what is open, fixed, and stuck.</p><span class="tag">STEP 3</span></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="kicker">PRICING</div>
+      <h2>What it costs.</h2>
+      <p class="lede">$750 a month.</p>
+    </section>
+    <section class="section">
+      <div class="kicker">RESPONSE TIMES</div>
+      <h2>What to expect, and when.</h2>
+      <p class="lede">New tickets are triaged each business day. You get a response within one business day, and the same day for urgent issues, like a system being down. Coverage is on business days. This is not a 24/7 service.</p>
+    </section>
+    <section class="section">
+      <div class="kicker">GETTING STARTED</div>
+      <h2>How we start.</h2>
+      <p class="lede">It starts with a free intro call to size the work. After written authorization and access, we review your queue, then take over triage on an ongoing schedule.</p>
+    </section>
+    <section class="section" id="more">
+      <div class="kicker">MORE SERVICES</div>
+      <h2>More from NULL Enterprise.</h2>
+      <div class="cols">
+<a class="card" href="vulnerability-reduction.html">
+          <span class="row">
+            <span>
+              <h3>Vulnerability Reduction Program</h3>
+              <p>Findings identified, prioritized by risk, remediated on schedule, and validated.</p>
+            </span>
+          </span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+<a class="card" href="audit-readiness.html">
+          <span class="row">
+            <span>
+              <h3>Audit Readiness Service</h3>
+              <p>SOPs, evidence, and remediation tracking kept ready for HIPAA, CJIS, and SOC 2 review.</p>
+            </span>
+          </span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+<a class="card" href="endpoint-management.html">
+          <span class="row">
+            <span>
+              <h3>Endpoint Management</h3>
+              <p>Every endpoint secured, configured, and kept compliant.</p>
+            </span>
+          </span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+<a class="card" href="faq.html">
+          <span class="row">
+            <span>
+              <h3>Frequently Asked Questions</h3>
+              <p>What managed ITSM is, remote delivery, and what each service covers.</p>
+            </span>
+          </span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="next">
+      <div class="kicker">NEXT STEP</div>
+      <h2>Request a demo.</h2>
+      <p class="lede">Tell us what you need. The demo request prepares a summary you can send to the team through your usual channel.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-solid" type="button" data-open-demo>REQUEST A DEMO <span class="arr" aria-hidden="true">↗</span></button>
+        <a class="btn btn-ghost" href="index.html">BACK TO HOME</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+    <footer>
+      <span>© 2026 NULL ENTERPRISE™ · FLINT, MI</span>
+      <nav aria-label="Footer">
+        <a href="index.html#platform">PLATFORM</a>
+        <a href="index.html#security">SECURITY</a>
+        <a href="index.html#resources">RESOURCES</a>
+        <a href="index.html#company">COMPANY</a>
+      </nav>
+      <span>IT OPERATIONS · SECURITY · COMPLIANCE</span>
+    </footer>
+
+<dialog id="demoDialog" aria-labelledby="demoTitle">
+  <form class="modal" id="demoForm" method="dialog">
+    <h2 id="demoTitle">Request a demo</h2>
+    <p>Tell us what you need. Submitting prepares a request summary you can copy or download and send to the team through your usual channel.</p>
+    <label>NAME
+      <input name="name" type="text" autocomplete="name" required />
+    </label>
+    <label>WORK EMAIL
+      <input name="email" type="email" autocomplete="email" required />
+    </label>
+    <label>ORGANIZATION
+      <input name="org" type="text" autocomplete="organization" />
+    </label>
+    <label>WHAT SHOULD THE DEMO FOCUS ON?
+      <select name="focus">
+        <option>IT Service Management</option>
+        <option>Endpoint Operations</option>
+        <option>Security Operations</option>
+        <option>Governance &amp; Compliance</option>
+        <option>The full platform</option>
+      </select>
+    </label>
+    <div class="actions">
+      <button class="btn btn-solid" type="submit">PREPARE REQUEST <span class="arr" aria-hidden="true">↗</span></button>
+      <button class="btn btn-ghost" type="button" id="demoClose">CANCEL</button>
+    </div>
+    <p class="note" id="demoNote" role="status"></p>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  var sidebar = document.getElementById('sidebar');
+  var menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function(){
+    var open = sidebar.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // Active nav state follows the section in view.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side-nav a'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  function setActive(id){
+    links.forEach(function(a){ a.classList.remove('active'); });
+    if (map[id]) map[id].classList.add('active');
+  }
+  links.forEach(function(a){
+    a.addEventListener('click', function(){
+      setActive(a.getAttribute('href').slice(1));
+      sidebar.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    });
+  });
+  if ('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-38% 0px -55% 0px' });
+    ['home','platform','solutions','industries','security','resources','company'].forEach(function(id){
+      var el = document.getElementById(id); if (el) obs.observe(el);
+    });
+  }
+
+  // Demo dialog: builds a request summary the visitor can copy or download.
+  // Nothing is sent anywhere by this page.
+  var dialog = document.getElementById('demoDialog');
+  var form = document.getElementById('demoForm');
+  var note = document.getElementById('demoNote');
+  document.querySelectorAll('[data-open-demo]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      note.textContent = '';
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+    });
+  });
+  document.getElementById('demoClose').addEventListener('click', function(){ dialog.close(); });
+  dialog.addEventListener('click', function(e){ if (e.target === dialog) dialog.close(); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = new FormData(form);
+    var summary = [
+      'NULL Enterprise: demo request',
+      'Name: ' + (d.get('name') || ''),
+      'Work email: ' + (d.get('email') || ''),
+      'Organization: ' + (d.get('org') || ''),
+      'Demo focus: ' + (d.get('focus') || '')
+    ].join('\n');
+    function done(msg){ note.textContent = msg; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(summary).then(
+        function(){ done('Request summary copied to your clipboard: paste it into an email or message to the team.'); },
+        function(){ download(); }
+      );
+    } else { download(); }
+    function download(){
+      var blob = new Blob([summary], { type: 'text/plain' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'null-enterprise-demo-request.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+      done('Request summary downloaded as a text file.');
+    }
+  });
+})();
+</script>
+</body>
+</html>
