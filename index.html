@@ -39,17 +39,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700;6..96,800;6..96,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#0a0a0b;
-    --bg-2:#101012;
-    --panel:#131315;
-    --ink:#f2eee6;
+    --bg:#080808;
+    --bg-2:#101010;
+    --panel:#1B1B1B;
+    --ink:#F3EFE3;
     --ink-dim:#c9c2b9;
     --muted:#8d8981;
     --line:rgba(242,238,230,.28);
     --line-soft:rgba(242,238,230,.14);
-    --accent:#a78bda;
-    --accent-solid:#9a78c7;
-    --accent-ink:#17121f;
+    --accent:#A0BA9F;
+    --accent-solid:#A0BA9F;
+    --accent-ink:#080808;
     --serif:"Bodoni Moda","Didot","Playfair Display",Georgia,serif;
     --sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   }
@@ -61,7 +61,7 @@
   }
   a{color:inherit}
   button{font-family:inherit;cursor:pointer;min-height:36px}
-  ::selection{background:var(--accent-solid);color:#fff}
+  ::selection{background:var(--accent-solid);color:#080808}
 
   /* ============ LAYOUT ============ */
   .shell{display:grid;grid-template-columns:196px 1fr;min-height:100vh}
@@ -160,7 +160,7 @@
   }
   .btn .arr{font-size:14px;letter-spacing:0}
   .btn-solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-  .btn-solid:hover{background:#b79de4}
+  .btn-solid:hover{background:#B4CBB2}
   .btn-ghost{background:rgba(10,10,11,.4);color:var(--ink);border-color:var(--line)}
   .btn-ghost:hover{border-color:var(--ink);color:#fff}
 
@@ -213,7 +213,7 @@
     padding:20px 44px 18px 20px;text-decoration:none;display:block;min-height:104px;
     transition:border-color .2s ease,background .2s ease;
   }
-  .card:hover{border-color:var(--accent);background:#17141d}
+  .card:hover{border-color:var(--accent);background:#191D19}
   .card .row{display:flex;gap:16px;align-items:flex-start}
   .card .ic{flex:0 0 34px;color:var(--ink);margin-top:2px}
   .card h3{font-family:var(--serif);font-weight:700;font-size:17.5px;margin:0;line-height:1.25}
@@ -306,7 +306,30 @@
     *{transition:none !important}
   }
 </style>
-</head>
+<style>
+:root{--sakura:#DDB2BC}
+.hero-jade{color:var(--accent)}
+.hero .btn-ghost{color:var(--sakura);border-color:var(--sakura);background:#21191d}
+.hero .btn-ghost:hover{background:var(--sakura);color:var(--accent-ink);border-color:var(--sakura)}
+.hero .demo-btn .arr{color:var(--sakura)}
+.hero .plus{color:var(--sakura)}
+.posture h2,.posture .risk{color:var(--accent)}
+.posture .corners i{border-color:var(--accent)}
+.card:nth-of-type(odd){background:#1C241E;border-color:#5E7360}
+.card:nth-of-type(even){background:#271D23;border-color:#795D68}
+.card:nth-of-type(odd) h3{color:var(--accent)}
+.card:nth-of-type(even) h3,.card:nth-of-type(even) .go{color:var(--sakura)}
+.card:hover{border-color:var(--ink)}
+</style><style>
+:root{--gold:#CEB04E;--vermilion:#AA393D;--vermilion-text:#F0B4B5}
+.hero .demo-btn{color:var(--gold)}
+.hero .demo-btn .arr{color:var(--gold)}
+.card:nth-of-type(3){background:#301C1E;border-color:var(--vermilion)}
+.card:nth-of-type(3) h3,.card:nth-of-type(3) .go{color:var(--vermilion-text)}
+.card:nth-of-type(4){background:#2B2517;border-color:#8A773A}
+.card:nth-of-type(4) h3,.card:nth-of-type(4) .go{color:var(--gold)}
+.card:hover{border-color:var(--ink)}
+</style></head>
 <body>
 <div class="shell">
 
@@ -354,7 +377,7 @@
         </div>
 
         <div class="hero-copy">
-          <h1>Unified IT,<br />Secured Operations,<br />Enterprise Scale.</h1>
+          <h1>Unified IT,<br /><span class="hero-jade">Secured Operations,</span><br />Enterprise Scale.</h1>
           <p class="hero-sub">An integrated platform for IT service management, endpoint operations, and cybersecurity — built for modern, high-demand organizations.</p>
           <div class="hero-ctas">
             <a class="btn btn-solid" href="#platform">EXPLORE THE PLATFORM <span class="arr" aria-hidden="true">↗</span></a>
@@ -404,12 +427,12 @@
             <polygon points="252,146 150,184 150,172 252,134" fill="rgba(242,238,230,.03)"/>
           </g>
           <!-- top layer -->
-          <g stroke="#f2eee6" fill="rgba(242,238,230,.10)">
+          <g stroke="#F3EFE3" fill="rgba(242,238,230,.10)">
             <polygon points="150,58 252,96 150,134 48,96"/>
             <polygon points="48,96 150,134 150,122 48,84" fill="rgba(242,238,230,.16)"/>
             <polygon points="252,96 150,134 150,122 252,84" fill="rgba(242,238,230,.05)"/>
           </g>
-          <g stroke="rgba(167,139,218,.55)" stroke-dasharray="3 5">
+          <g stroke="rgba(160,186,159,.55)" stroke-dasharray="3 5">
             <path d="M150 134v14M150 184v14"/>
           </g>
         </svg>
