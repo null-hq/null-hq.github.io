@@ -329,6 +329,11 @@
 .card:nth-of-type(4){background:#2B2517;border-color:#8A773A}
 .card:nth-of-type(4) h3,.card:nth-of-type(4) .go{color:var(--gold)}
 .card:hover{border-color:var(--ink)}
+</style><style>
+.side-nav .endpoint-nav-link{letter-spacing:.09em;text-transform:uppercase}
+.hero-endpoint-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--accent);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:4px}
+.hero-endpoint-link:hover{color:var(--ink)}
+.hero-endpoint-link:focus-visible,.side-nav .endpoint-nav-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style></head>
 <body>
 <div class="shell">
@@ -344,6 +349,7 @@
       <ul>
         <li><a href="#home" class="active">HOME</a></li>
         <li><a href="#platform">PLATFORM</a></li>
+        <li><a class="endpoint-nav-link" href="./endpoint-systems/">Endpoint Systems</a></li>
         <li><a href="#solutions">SOLUTIONS</a></li>
         <li><a href="#industries">INDUSTRIES</a></li>
         <li><a href="#security">SECURITY</a></li>
@@ -383,6 +389,7 @@
             <a class="btn btn-solid" href="#platform">EXPLORE THE PLATFORM <span class="arr" aria-hidden="true">↗</span></a>
             <button class="btn btn-ghost" type="button" data-open-demo>TALK TO OUR TEAM</button>
           </div>
+          <a class="hero-endpoint-link" href="./endpoint-systems/">View Endpoint Systems</a>
         </div>
 
         <aside class="posture" aria-label="Threat posture: low risk">
@@ -602,14 +609,15 @@
   // Active nav state follows the section in view.
   var links = Array.prototype.slice.call(document.querySelectorAll('.side-nav a'));
   var map = {};
-  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  links.forEach(function(a){ var href = a.getAttribute("href"); if (href && href.charAt(0) === "#") map[href.slice(1)] = a; });
   function setActive(id){
     links.forEach(function(a){ a.classList.remove('active'); });
     if (map[id]) map[id].classList.add('active');
   }
   links.forEach(function(a){
     a.addEventListener('click', function(){
-      setActive(a.getAttribute('href').slice(1));
+      var href = a.getAttribute("href");
+      if (href && href.charAt(0) === "#") setActive(href.slice(1));
       sidebar.classList.remove('open');
       menuBtn.setAttribute('aria-expanded','false');
     });
